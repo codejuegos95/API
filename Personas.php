@@ -123,7 +123,15 @@ class Personas
         }
         return false;
     }
-
+    //update foto
+    public function updateFoto() 
+    {
+        $consulta = "UPDATE personas SET foto = :foto WHERE id = :id";
+        $comando = $this->conexion->prepare($consulta);
+        $comando->bindParam(':foto', $this->foto);
+        $comando->bindParam(':id', $this->id);
+        return $comando->execute();
+    }
 }
 
 
